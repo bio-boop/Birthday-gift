@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd86f);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.card{
+    position:relative;
+    z-index:5;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:25px;
+    width:90%;
+    max-width:380px;
+    color:white;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    font-size:2.2rem;
+    margin-bottom:15px;
+}
+
+h2{
+    font-size:1.3rem;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:1rem;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4b7d;
+    font-size:1rem;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#message{
+    margin-top:20px;
+    font-size:1.05rem;
+    display:none;
+    animation:pop .6s;
+}
+
+@keyframes pop{
+from{transform:scale(.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* Floating balloons */
+
+.balloon{
+    position:absolute;
+    width:50px;
+    height:65px;
+    border-radius:50%;
+    animation:float 9s linear infinite;
+}
+
+.balloon:after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:white;
+    left:24px;
+    top:60px;
+}
+
+.red{background:#ff4d6d;left:10%;}
+.blue{background:#4dabf7;left:25%;animation-delay:2s;}
+.green{background:#69db7c;left:75%;animation-delay:4s;}
+.yellow{background:#ffd43b;left:90%;animation-delay:1s;}
+
+@keyframes float{
+0%{
+transform:translateY(120vh);
+}
+100%{
+transform:translateY(-130vh);
+}
+}
+
+/* Confetti */
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:16px;
+    top:-20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+@media(max-width:500px){
+
+h1{
+font-size:1.8rem;
+}
+
+h2{
+font-size:1.1rem;
+}
+
+.card{
+padding:25px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon red balloon"></div>
+<div class="balloon blue balloon"></div>
+<div class="balloon green balloon"></div>
+<div class="balloon yellow balloon"></div>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday! 🎂</h1>
+
+<h2>Dear Friend ❤️</h2>
+
+<p>
+May your birthday be filled with endless happiness,
+wonderful surprises, laughter, and unforgettable memories.
+Wishing you success, love, good health, and all the happiness in the world!
+</p>
+
+<button onclick="showWish()">🎁 Open Surprise</button>
+
+<div id="message">
+💖 You are truly special!<br><br>
+May every dream you have come true and may this year be your best one yet! 🌸✨
+</div>
+
+</div>
+
+<script>
+
+function showWish(){
+document.getElementById("message").style.display="block";
+}
+
+// Confetti
+
+const colors=[
+"#ff4d6d",
+"#ffd43b",
+"#4dabf7",
+"#69db7c",
+"#ffffff",
+"#ff922b",
+"#845ef7"
+];
+
+for(let i=0;i<180;i++){
+
+const confetti=document.createElement("div");
+confetti.classList.add("confetti");
+
+confetti.style.left=Math.random()*100+"vw";
+confetti.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+confetti.style.opacity=Math.random();
+
+confetti.style.width=(6+Math.random()*8)+"px";
+confetti.style.height=(10+Math.random()*10)+"px";
+
+confetti.style.animationDuration=(4+Math.random()*4)+"s";
+confetti.style.animationDelay=(Math.random()*5)+"s";
+
+document.body.appendChild(confetti);
+
+}
+
+</script>
+
+</body>
+</html>
